@@ -108,7 +108,16 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
   .cta-final{padding:40px 20px} /* Recuadro azul con menos relleno. */
   .wa span{display:none} .wa{padding:0;width:56px;justify-content:center} /* En celular, el botón de WhatsApp es solo el ícono. */
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}} /* Sin desplazamiento animado si la persona lo desactivó. */
+.carrusel{min-width:0} /* Deja que el carrusel se achique dentro de su columna. */
+.pista{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth} /* Fila deslizable que se detiene en cada imagen. */
+.pista::-webkit-scrollbar{display:none} /* Sin barra de desplazamiento visible. */
+.pista figure{flex:0 0 100%;margin:0;scroll-snap-align:center} /* Cada imagen ocupa todo el ancho. */
+.pista figcaption{text-align:center;font-size:14px;color:var(--texto2);margin-top:10px} /* Texto bajo cada imagen. */
+.control{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px} /* Flechas y puntitos centrados. */
+.control .flecha{width:36px;height:36px;border-radius:50%;border:1px solid var(--borde);background:#fff;color:var(--azul);font-size:22px;line-height:1;cursor:pointer} /* Flechas redondas. */
+.control .punto{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#CBD5E1;cursor:pointer} /* Puntitos grises. */
+.control .punto[aria-current="true"]{background:var(--azul);width:24px;border-radius:5px} /* El de la imagen visible: azul y alargado. */
+@media (prefers-reduced-motion:reduce){html,.pista{scroll-behavior:auto}} /* Sin desplazamiento animado si la persona lo desactivó. */
 </style>
 </head>
 <body>
@@ -152,7 +161,18 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
       <p class="texto-grande">Todos los días a las 9:00 y a las 15:00, ContaFlow revisa el <b>Buzón SUNAT</b> de cada empresa, baja el <b>PDF</b> de cada notificación nueva y te avisa con una notificación de Windows.</p><!-- Qué hace. -->
       <p class="texto-grande" style="margin-top:12px">Si quieres, también te lo manda por <b>WhatsApp</b>, con el nombre y RUC de la empresa y su PDF.</p><!-- WhatsApp. -->
       <p class="nota" style="margin-top:12px">Se abre junto con Windows, escondido junto al reloj, y tú eliges las horas en Ajustes.</p></div><!-- Detalle. -->
-    <div class="marco"><div class="barra"><i></i><i></i><i></i></div><img src="app-buzon.png" alt="Pantalla Buzón SUNAT de ContaFlow con notificaciones nuevas por empresa y botón Ver PDF" width="2200" height="800" loading="lazy"></div><!-- Captura con datos inventados. -->
+    <div class="carrusel" aria-roledescription="carrusel" aria-label="Buzón SUNAT y ejemplo por WhatsApp"><!-- Dos imágenes que se deslizan de lado. -->
+      <div class="pista" tabindex="0"><!-- Fila de imágenes: se desliza con el dedo, el mouse o las flechas. -->
+        <figure><div class="marco"><div class="barra"><i></i><i></i><i></i></div><img src="app-buzon.png" alt="Pantalla Buzón SUNAT de ContaFlow con notificaciones nuevas por empresa y botón Ver PDF" width="2200" height="800" loading="lazy"></div><figcaption>En ContaFlow</figcaption></figure><!-- 1: la pantalla del Buzón (datos inventados). -->
+        <figure><div class="marco"><div class="barra"><i></i><i></i><i></i></div><img src="app-whatsapp.png" alt="Ejemplo de los mensajes de ContaFlow en WhatsApp: resumen de la revisión y una notificación con su PDF" width="2200" height="800" loading="lazy"></div><figcaption>Así te llega por WhatsApp (ejemplo)</figcaption></figure><!-- 2: ejemplo del chat de WhatsApp. -->
+      </div>
+      <div class="control"><!-- Flechas y puntitos debajo. -->
+        <button class="flecha" data-paso="-1" aria-label="Imagen anterior">‹</button><!-- Flecha izquierda. -->
+        <button class="punto" aria-label="Ver pantalla de ContaFlow" aria-current="true"></button><!-- Puntito de la imagen 1. -->
+        <button class="punto" aria-label="Ver ejemplo por WhatsApp"></button><!-- Puntito de la imagen 2. -->
+        <button class="flecha" data-paso="1" aria-label="Imagen siguiente">›</button><!-- Flecha derecha. -->
+      </div>
+    </div>
   </div>
 </div></section>
 <section id="seguridad"><div class="contenedor centro"><!-- Seguridad de las credenciales. -->
@@ -223,6 +243,16 @@ document.querySelectorAll('a[href="#accesos"], a[href="#vencimientos"]').forEach
   destino.scrollIntoView({block: cabe ? "center" : "start", behavior: suave ? "smooth" : "auto"}); // En el medio; si es muy alta, desde arriba.
   history.pushState(null, "", a.getAttribute("href")); // Deja la dirección con #accesos o #vencimientos.
 }));
+// Carrusel del Buzón: flechas y puntitos mueven la fila; al deslizar, se marca el puntito de la imagen visible.
+document.querySelectorAll(".carrusel").forEach(c => { // Cada carrusel de la página.
+  const pista = c.querySelector(".pista"), puntos = [...c.querySelectorAll(".punto")]; // La fila y sus puntitos.
+  const actual = () => Math.round(pista.scrollLeft / pista.clientWidth); // Número de la imagen visible (0, 1…).
+  const ir = n => pista.scrollTo({left: Math.max(0, Math.min(n, puntos.length - 1)) * pista.clientWidth}); // Va a la imagen n.
+  puntos.forEach((p, n) => p.addEventListener("click", () => ir(n))); // Cada puntito lleva a su imagen.
+  c.querySelectorAll(".flecha").forEach(f => f.addEventListener("click", () => ir(actual() + Number(f.dataset.paso)))); // Anterior o siguiente.
+  pista.addEventListener("keydown", e => { if (e.key === "ArrowRight") ir(actual() + 1); if (e.key === "ArrowLeft") ir(actual() - 1); }); // Flechas del teclado.
+  pista.addEventListener("scroll", () => puntos.forEach((p, n) => p.setAttribute("aria-current", n === actual()))); // Puntito al día.
+});
 // Pregunta a GitHub cuál es la última versión publicada y pone su .exe en los botones de descarga.
 fetch("https://api.github.com/repos/FrancoToribio555/Descargas_Conta_Flow/releases/latest") // Datos de la última versión.
   .then(r => r.ok ? r.json() : Promise.reject()) // Si GitHub responde bien, leemos los datos.
