@@ -124,12 +124,12 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
 <div class="contenedor"><!-- Parte de arriba: menú y portada. -->
 <nav aria-label="Menú principal"><!-- Barra del menú. -->
   <a href="#" aria-label="ContaFlow, inicio"><img src="logo-horizontal.svg" alt="ContaFlow" width="150" height="30"></a><!-- Logo; al pulsarlo sube al inicio. -->
-  <div class="links"><a href="#accesos">Accesos</a><a href="#vencimientos">Vencimientos</a><a href="#buzon">Buzón</a><a href="#seguridad">Seguridad</a><a href="#planes">Planes</a><a href="#ayuda">Ayuda</a><a class="btn primario chico" href="#descargar">Descargar</a></div><!-- Opciones del menú. -->
+  <div class="links"><a href="#accesos">Accesos</a><a href="#vencimientos">Vencimientos</a><a href="#buzon">Buzón</a><a href="#registros">Registros</a><a href="#seguridad">Seguridad</a><a href="#planes">Planes</a><a href="#ayuda">Ayuda</a><a class="btn primario chico" href="#descargar">Descargar</a></div><!-- Opciones del menú. -->
 </nav>
 <header class="hero"><!-- Portada. -->
   <span class="pildora" style="background:var(--azul-claro);color:var(--azul)">Para estudios contables del Perú</span><!-- Para quién es. -->
   <h1 style="margin-top:18px">Todas tus empresas,<br>un clic a SUNAT.</h1><!-- Título principal. -->
-  <p class="lema">ContaFlow guarda los accesos de cada RUC y abre sesión solo en SUNAT, SUNAFIL, AFPnet y PDT PLAME. Te avisa antes de cada vencimiento y revisa tu Buzón SUNAT por ti.</p><!-- Qué hace, en una línea. -->
+  <p class="lema">ContaFlow guarda los accesos de cada RUC y abre sesión solo en SUNAT, SUNAFIL, AFPnet y PDT PLAME. Te avisa antes de cada vencimiento, revisa tu Buzón SUNAT por ti y baja tus compras y ventas del SIRE con su PDF, XML y CDR.</p><!-- Qué hace, en una línea. -->
   <div class="acciones"><!-- Botones de la portada. -->
     <a class="btn primario descarga" href="https://github.com/FrancoToribio555/Descargas_Conta_Flow/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Descargar para Windows</a><!-- Descarga directa (el código del final pone el enlace al .exe). -->
     <a class="btn secundario" href="#accesos">Ver cómo funciona</a><!-- Baja a la sección Accesos. -->
@@ -174,6 +174,24 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
       </div>
     </div>
   </div>
+  <div class="fila" id="registros"><!-- Registros de compras y ventas: texto a la izquierda, capturas a la derecha. -->
+    <div><p class="etiqueta">Registros de compras y ventas</p><h2>Tus comprobantes del mes, listos en minutos.</h2><!-- Título de Registros. -->
+      <p class="texto-grande">Elige la empresa y el periodo: ContaFlow descarga la <b>propuesta del SIRE</b> y baja el <b>PDF</b>, el <b>XML</b> y el <b>CDR</b> de cada comprobante, ordenados en carpetas por empresa y mes.</p><!-- Qué hace. -->
+      <p class="texto-grande" style="margin-top:12px">Con la <b>Consulta de validez</b> sabes al instante si un comprobante está <b>aceptado</b>, <b>anulado</b> o <b>no existe</b> en SUNAT, y si el proveedor está <b>activo</b> y <b>habido</b>.</p><!-- Validez. -->
+      <p class="nota" style="margin-top:12px">Las facturas en dólares se muestran y se verifican en dólares. Un clic en cada ícono abre su archivo.</p></div><!-- Detalle. -->
+    <div class="carrusel" aria-roledescription="carrusel" aria-label="Registro de compras y consulta de validez"><!-- Dos capturas que se deslizan de lado. -->
+      <div class="pista" tabindex="0"><!-- Fila de imágenes: se desliza con el dedo, el mouse o las flechas. -->
+        <figure><div class="marco"><div class="barra"><i></i><i></i><i></i></div><img src="app-registros.png" alt="Registro de Compras de ContaFlow con la propuesta del SIRE y los íconos PDF, XML y CDR de cada comprobante" width="2880" height="1640" loading="lazy"></div><figcaption>Comprobantes con su PDF, XML y CDR</figcaption></figure><!-- 1: pestaña Comprobantes (datos inventados). -->
+        <figure><div class="marco"><div class="barra"><i></i><i></i><i></i></div><img src="app-validez.png" alt="Consulta de validez de ContaFlow con el estado de cada comprobante, del RUC y del domicilio del proveedor" width="2880" height="1640" loading="lazy"></div><figcaption>Consulta de validez de cada comprobante</figcaption></figure><!-- 2: pestaña Consulta de validez (datos inventados). -->
+      </div>
+      <div class="control"><!-- Flechas y puntitos debajo. -->
+        <button class="flecha" data-paso="-1" aria-label="Imagen anterior">‹</button><!-- Flecha izquierda. -->
+        <button class="punto" aria-label="Ver comprobantes con sus archivos" aria-current="true"></button><!-- Puntito de la imagen 1. -->
+        <button class="punto" aria-label="Ver consulta de validez"></button><!-- Puntito de la imagen 2. -->
+        <button class="flecha" data-paso="1" aria-label="Imagen siguiente">›</button><!-- Flecha derecha. -->
+      </div>
+    </div>
+  </div>
 </div></section>
 <section id="seguridad"><div class="contenedor centro"><!-- Seguridad de las credenciales. -->
   <p class="etiqueta">Seguridad</p><h2>Tus claves no salen de tu PC.</h2><!-- Título de Seguridad. -->
@@ -188,9 +206,9 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
 <section id="planes" class="blanco"><div class="contenedor centro"><!-- Planes. -->
   <p class="etiqueta">Planes</p><h2>Empieza gratis. Crece cuando lo necesites.</h2><!-- Título de Planes. -->
   <div class="planes"><!-- Las tres tarjetas. -->
-    <div class="plan"><h3>Gratis</h3><div class="num">S/ 0</div><p class="nota">para siempre</p><ul><li>Hasta 5 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Actualizaciones</li></ul><a class="btn primario descarga" href="https://github.com/FrancoToribio555/Descargas_Conta_Flow/releases/latest">Descargar</a></div><!-- Plan Gratis: su botón es el principal mientras no se cobra. -->
-    <div class="plan"><h3>ContaFlow Plus</h3><div class="num">S/ —</div><p class="nota">por mes, por PC</p><ul><li>Hasta 30 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Actualizaciones</li></ul><a class="btn secundario" href="https://wa.link/b9o2a2" target="_blank" rel="noopener">Consultar por WhatsApp</a></div><!-- Plan Plus. -->
-    <div class="plan"><h3>ContaFlow Pro</h3><div class="num">S/ —</div><p class="nota">por mes, por PC</p><ul><li>Hasta 100 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Actualizaciones</li><li>Soporte prioritario</li></ul><a class="btn secundario" href="https://wa.link/b9o2a2" target="_blank" rel="noopener">Consultar por WhatsApp</a></div><!-- Plan Pro. -->
+    <div class="plan"><h3>Gratis</h3><div class="num">S/ 0</div><p class="nota">para siempre</p><ul><li>Hasta 5 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Actualizaciones</li></ul><a class="btn primario descarga" href="https://github.com/FrancoToribio555/Descargas_Conta_Flow/releases/latest">Descargar</a></div><!-- Plan Gratis: su botón es el principal mientras no se cobra. -->
+    <div class="plan"><h3>ContaFlow Plus</h3><div class="num">S/ —</div><p class="nota">por mes, por PC</p><ul><li>Hasta 30 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Actualizaciones</li></ul><a class="btn secundario" href="https://wa.link/b9o2a2" target="_blank" rel="noopener">Consultar por WhatsApp</a></div><!-- Plan Plus. -->
+    <div class="plan"><h3>ContaFlow Pro</h3><div class="num">S/ —</div><p class="nota">por mes, por PC</p><ul><li>Hasta 100 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Actualizaciones</li><li>Soporte prioritario</li></ul><a class="btn secundario" href="https://wa.link/b9o2a2" target="_blank" rel="noopener">Consultar por WhatsApp</a></div><!-- Plan Pro. -->
   </div>
   <p class="nota" style="margin-top:24px">Todos los planes, incluido el Gratis, reciben todas las actualizaciones de ContaFlow.</p><!-- Aclaración de actualizaciones. -->
 </div></section>
@@ -210,6 +228,7 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
     <details><summary>¿Qué necesito para usarlo?</summary><p>Una PC con Windows 10 u 11 (64 bits), Google Chrome e internet. No necesita permisos de administrador.</p></details><!-- Requisitos. -->
     <details><summary>¿Qué es el padrón de SUNAT que descarga ContaFlow?</summary><p>Es el <b>padrón reducido del RUC</b>, el archivo oficial y público que SUNAT publica cada día con todos los RUC del país. ContaFlow no consulta a SUNAT cada vez que registras una empresa: la primera vez descarga el padrón (unos 400 MB, tarda unos minutos) y lo guarda en tu PC. Así la razón social se completa al instante, incluso sin internet. Luego lo revisa solo una vez al día.</p></details><!-- Padrón de SUNAT. -->
     <details><summary>¿Cómo funcionan los avisos por WhatsApp del Buzón SUNAT?</summary><p>En Ajustes → WhatsApp vinculas un WhatsApp "que envía" escaneando un código QR (como WhatsApp Web) y eliges el número que recibe. Tras cada revisión llega un resumen y un mensaje con el PDF de cada notificación nueva. Es una función <b>no oficial</b> de WhatsApp: el número que envía podría ser bloqueado, por eso recomendamos usar un chip aparte solo para ContaFlow. Es opcional: sin ella igual recibes los avisos de Windows.</p></details><!-- WhatsApp. -->
+    <details><summary>¿Qué necesito para bajar mis comprobantes del SIRE?</summary><p>En la ficha de cada empresa: su <b>Clave SOL</b> y su <b>credencial API de SUNAT</b> (Id y Clave), que se crea una sola vez en Menú SOL → Credenciales de API SUNAT. Con eso ContaFlow baja la propuesta del SIRE y el PDF, XML y CDR de cada comprobante. La <b>Consulta de validez</b> no necesita nada más.</p></details><!-- Registros. -->
     <details><summary>¿Dónde se guardan mis Claves SOL?</summary><p>Solo en el Administrador de credenciales de tu Windows, cifradas con tu inicio de sesión. No se envían a ningún servidor. <a href="#seguridad">Más sobre seguridad</a>.</p></details><!-- Seguridad de las claves. -->
     <details><summary>¿Puedo cargar mis empresas desde Excel?</summary><p>Sí. ContaFlow te da una plantilla de Excel para registrar todas tus empresas de una vez.</p></details><!-- Importar desde Excel. -->
     <details><summary>¿Cómo se actualiza?</summary><p>Al abrirse, ContaFlow revisa si hay una versión nueva y se actualiza solo. Tus empresas y claves se conservan.</p></details><!-- Actualizaciones. -->
