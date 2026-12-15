@@ -124,12 +124,12 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
 <div class="contenedor"><!-- Parte de arriba: menú y portada. -->
 <nav aria-label="Menú principal"><!-- Barra del menú. -->
   <a href="#" aria-label="ContaFlow, inicio"><img src="logo-horizontal.svg" alt="ContaFlow" width="150" height="30"></a><!-- Logo; al pulsarlo sube al inicio. -->
-  <div class="links"><a href="#accesos">Accesos</a><a href="#vencimientos">Vencimientos</a><a href="#buzon">Buzón</a><a href="#registros">Registros</a><a href="#seguridad">Seguridad</a><a href="#planes">Planes</a><a href="#ayuda">Ayuda</a><a class="btn primario chico" href="#descargar">Descargar</a></div><!-- Opciones del menú. -->
+  <div class="links"><a href="#accesos">Accesos</a><a href="#vencimientos">Vencimientos</a><a href="#buzon">Buzón</a><a href="#registros">Registros</a><a href="#red">Red</a><a href="#seguridad">Seguridad</a><a href="#planes">Planes</a><a href="#ayuda">Ayuda</a><a class="btn primario chico" href="#descargar">Descargar</a></div><!-- Opciones del menú. -->
 </nav>
 <header class="hero"><!-- Portada. -->
   <span class="pildora" style="background:var(--azul-claro);color:var(--azul)">Para estudios contables del Perú</span><!-- Para quién es. -->
   <h1 style="margin-top:18px">Todas tus empresas,<br>un clic a SUNAT.</h1><!-- Título principal. -->
-  <p class="lema">ContaFlow guarda los accesos de cada RUC y abre sesión solo en SUNAT, SUNAFIL, AFPnet y PDT PLAME. Te avisa antes de cada vencimiento, revisa tu Buzón SUNAT por ti y baja tus compras y ventas del SIRE con su PDF, XML y CDR.</p><!-- Qué hace, en una línea. -->
+  <p class="lema">ContaFlow guarda los accesos de cada RUC y abre sesión solo en SUNAT, SUNAFIL, AFPnet y PDT PLAME. Te avisa antes de cada vencimiento, revisa tu Buzón SUNAT por ti y baja tus compras y ventas del SIRE con su PDF, XML y CDR. Y todo tu equipo trabaja con la misma información, en red.</p><!-- Qué hace, en una línea. -->
   <div class="acciones"><!-- Botones de la portada. -->
     <a class="btn primario descarga" href="https://github.com/FrancoToribio555/Descargas_Conta_Flow/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Descargar para Windows</a><!-- Descarga directa (el código del final pone el enlace al .exe). -->
     <a class="btn secundario" href="#accesos">Ver cómo funciona</a><!-- Baja a la sección Accesos. -->
@@ -192,6 +192,24 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
       </div>
     </div>
   </div>
+  <div class="fila" id="red"><!-- Red de la oficina: capturas a la izquierda, texto a la derecha. -->
+    <div class="carrusel" aria-roledescription="carrusel" aria-label="Red de la oficina en Ajustes y una extensión trabajando"><!-- Dos capturas que se deslizan de lado. -->
+      <div class="pista" tabindex="0"><!-- Fila de imágenes: se desliza con el dedo, el mouse o las flechas. -->
+        <figure><div class="marco"><div class="barra"><i></i><i></i><i></i></div><img src="app-red.png" alt="Ajustes de ContaFlow, sección Red de la oficina: la PC principal con sus extensiones, quién la usa y si está conectada" width="2000" height="1280" loading="lazy"></div><figcaption>La PC principal y sus extensiones</figcaption></figure><!-- 1: Ajustes → Red de la oficina (datos inventados). -->
+        <figure><div class="marco"><div class="barra"><i></i><i></i><i></i></div><img src="app-extension.png" alt="ContaFlow en una extensión: el menú dice Extensión de PC-ESTUDIO y abajo aparece el aviso Ana Torres cambió las empresas" width="2714" height="1520" loading="lazy"></div><figcaption>Los cambios de tu equipo, al instante</figcaption></figure><!-- 2: una extensión recibiendo un cambio (datos inventados). -->
+      </div>
+      <div class="control"><!-- Flechas y puntitos debajo. -->
+        <button class="flecha" data-paso="-1" aria-label="Imagen anterior">‹</button><!-- Flecha izquierda. -->
+        <button class="punto" aria-label="Ver la PC principal y sus extensiones" aria-current="true"></button><!-- Puntito de la imagen 1. -->
+        <button class="punto" aria-label="Ver una extensión trabajando"></button><!-- Puntito de la imagen 2. -->
+        <button class="flecha" data-paso="1" aria-label="Imagen siguiente">›</button><!-- Flecha derecha. -->
+      </div>
+    </div>
+    <div><p class="etiqueta">Red de la oficina</p><h2>Todo tu equipo, con la misma información.</h2><!-- Título de la Red. -->
+      <p class="texto-grande">Una PC del estudio es la <b>PC principal</b> y guarda todo. Las demás se conectan como <b>extensiones</b> con un código de 6 números, y trabajan con las mismas empresas, vencimientos, Buzón SUNAT y registros.</p><!-- Qué hace. -->
+      <p class="texto-grande" style="margin-top:12px">Cuando alguien cambia algo, las demás PCs lo ven <b>al instante</b>. Las <b>claves</b> se quedan solo en la PC principal: las extensiones las piden cada vez que abren un portal.</p><!-- Tiempo real y claves. -->
+      <p class="nota" style="margin-top:12px">Funciona dentro de la red de tu oficina, sin nube. Si cambias de computadora, trasladas la PC principal a otra con un clic.</p></div><!-- Detalle. -->
+  </div>
 </div></section>
 <section id="seguridad"><div class="contenedor centro"><!-- Seguridad de las credenciales. -->
   <p class="etiqueta">Seguridad</p><h2>Tus claves no salen de tu PC.</h2><!-- Título de Seguridad. -->
@@ -206,9 +224,9 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
 <section id="planes" class="blanco"><div class="contenedor centro"><!-- Planes. -->
   <p class="etiqueta">Planes</p><h2>Empieza gratis. Crece cuando lo necesites.</h2><!-- Título de Planes. -->
   <div class="planes"><!-- Las tres tarjetas. -->
-    <div class="plan"><h3>Gratis</h3><div class="num">S/ 0</div><p class="nota">para siempre</p><ul><li>Hasta 5 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Actualizaciones</li></ul><a class="btn primario descarga" href="https://github.com/FrancoToribio555/Descargas_Conta_Flow/releases/latest">Descargar</a></div><!-- Plan Gratis: su botón es el principal mientras no se cobra. -->
-    <div class="plan"><h3>ContaFlow Plus</h3><div class="num">S/ —</div><p class="nota">por mes, por PC</p><ul><li>Hasta 30 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Actualizaciones</li></ul><a class="btn secundario" href="https://wa.link/b9o2a2" target="_blank" rel="noopener">Consultar por WhatsApp</a></div><!-- Plan Plus. -->
-    <div class="plan"><h3>ContaFlow Pro</h3><div class="num">S/ —</div><p class="nota">por mes, por PC</p><ul><li>Hasta 100 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Actualizaciones</li><li>Soporte prioritario</li></ul><a class="btn secundario" href="https://wa.link/b9o2a2" target="_blank" rel="noopener">Consultar por WhatsApp</a></div><!-- Plan Pro. -->
+    <div class="plan"><h3>Gratis</h3><div class="num">S/ 0</div><p class="nota">para siempre</p><ul><li>Hasta 5 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Red de la oficina</li><li>Actualizaciones</li></ul><a class="btn primario descarga" href="https://github.com/FrancoToribio555/Descargas_Conta_Flow/releases/latest">Descargar</a></div><!-- Plan Gratis: su botón es el principal mientras no se cobra. -->
+    <div class="plan"><h3>ContaFlow Plus</h3><div class="num">S/ —</div><p class="nota">por mes, por PC</p><ul><li>Hasta 30 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Red de la oficina</li><li>Actualizaciones</li></ul><a class="btn secundario" href="https://wa.link/b9o2a2" target="_blank" rel="noopener">Consultar por WhatsApp</a></div><!-- Plan Plus. -->
+    <div class="plan"><h3>ContaFlow Pro</h3><div class="num">S/ —</div><p class="nota">por mes, por PC</p><ul><li>Hasta 100 empresas</li><li>Todos los accesos</li><li>Vencimientos</li><li>Buzón SUNAT</li><li>Registros de compras y ventas</li><li>Red de la oficina</li><li>Actualizaciones</li><li>Soporte prioritario</li></ul><a class="btn secundario" href="https://wa.link/b9o2a2" target="_blank" rel="noopener">Consultar por WhatsApp</a></div><!-- Plan Pro. -->
   </div>
   <p class="nota" style="margin-top:24px">Todos los planes, incluido el Gratis, reciben todas las actualizaciones de ContaFlow.</p><!-- Aclaración de actualizaciones. -->
 </div></section>
@@ -229,6 +247,9 @@ footer .contenedor{display:flex;justify-content:space-between;flex-wrap:wrap;gap
     <details><summary>¿Qué es el padrón de SUNAT que descarga ContaFlow?</summary><p>Es el <b>padrón reducido del RUC</b>, el archivo oficial y público que SUNAT publica cada día con todos los RUC del país. ContaFlow no consulta a SUNAT cada vez que registras una empresa: la primera vez descarga el padrón (unos 400 MB, tarda unos minutos) y lo guarda en tu PC. Así la razón social se completa al instante, incluso sin internet. Luego lo revisa solo una vez al día.</p></details><!-- Padrón de SUNAT. -->
     <details><summary>¿Cómo funcionan los avisos por WhatsApp del Buzón SUNAT?</summary><p>En Ajustes → WhatsApp vinculas un WhatsApp "que envía" escaneando un código QR (como WhatsApp Web) y eliges el número que recibe. Tras cada revisión llega un resumen y un mensaje con el PDF de cada notificación nueva. Es una función <b>no oficial</b> de WhatsApp: el número que envía podría ser bloqueado, por eso recomendamos usar un chip aparte solo para ContaFlow. Es opcional: sin ella igual recibes los avisos de Windows.</p></details><!-- WhatsApp. -->
     <details><summary>¿Qué necesito para bajar mis comprobantes del SIRE?</summary><p>En la ficha de cada empresa: su <b>Clave SOL</b> y su <b>credencial API de SUNAT</b> (Id y Clave), que se crea una sola vez en Menú SOL → Credenciales de API SUNAT. Con eso ContaFlow baja la propuesta del SIRE y el PDF, XML y CDR de cada comprobante. La <b>Consulta de validez</b> no necesita nada más.</p></details><!-- Registros. -->
+    <details><summary>¿Cómo conecto varias PCs de mi estudio?</summary><p>Instala ContaFlow en cada PC. En la que ya usas, ve a Ajustes → Red de la oficina → «Emparejar una extensión»: aparece un código de 6 números. En la otra PC elige «Conectar como extensión» y escribe ese código. Las PCs deben estar en la misma red de la oficina y tener la misma versión de ContaFlow (se actualizan solas).</p></details><!-- Red: cómo conectar. -->
+    <details><summary>¿Cada PC necesita su propia licencia?</summary><p>Sí. Cada PC trabaja con las empresas que permite su plan (Gratis 5, Plus 30, Pro 100), siempre las primeras registradas. Sin licencia, una extensión puede ver todo, pero trabaja solo con 5 empresas.</p></details><!-- Red: licencias. -->
+    <details><summary>¿Qué pasa si la PC principal está apagada?</summary><p>Las extensiones muestran «Sin conexión con la PC principal»: puedes mirar lo último que se cargó, pero no hacer cambios ni abrir portales. Cuando la principal vuelve, se reconectan solas.</p></details><!-- Red: sin conexión. -->
     <details><summary>¿Dónde se guardan mis Claves SOL?</summary><p>Solo en el Administrador de credenciales de tu Windows, cifradas con tu inicio de sesión. No se envían a ningún servidor. <a href="#seguridad">Más sobre seguridad</a>.</p></details><!-- Seguridad de las claves. -->
     <details><summary>¿Puedo cargar mis empresas desde Excel?</summary><p>Sí. ContaFlow te da una plantilla de Excel para registrar todas tus empresas de una vez.</p></details><!-- Importar desde Excel. -->
     <details><summary>¿Cómo se actualiza?</summary><p>Al abrirse, ContaFlow revisa si hay una versión nueva y se actualiza solo. Tus empresas y claves se conservan.</p></details><!-- Actualizaciones. -->
